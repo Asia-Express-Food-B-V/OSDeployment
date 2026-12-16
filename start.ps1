@@ -5,7 +5,7 @@ Creates Setup Complete Files
 
 Set-ExecutionPolicy Bypass -Force
 
-iex (irm https://raw.githubusercontent.com/Asia-Express-Food-B-V/OSDeployment/main/menu.ps1)
+iex (irm https://raw.githubusercontent.com/Asia-Express-Food-B-V/OSDeployment/main/menu1.ps1)
 iex (irm https://raw.githubusercontent.com/Asia-Express-Food-B-V/OSDeployment/main/functions.ps1)
 
 Write-Host -Foreground Red $GroupTag
