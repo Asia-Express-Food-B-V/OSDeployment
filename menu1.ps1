@@ -31,21 +31,21 @@ $Root = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 # Naam = wat de technicus ziet, Tag = de Autopilot group tag die wordt teruggegeven.
 $Profiles = [ordered]@{
     'Asia Express Food' = @(
-        @{ Naam = 'Persoonlijk';    Tag = 'Personal' }
-        @{ Naam = 'Gedeeld';        Tag = 'Shared-AEF' }
+        @{ Naam = 'Personal';    Tag = 'Personal' }
+        @{ Naam = 'Shared';        Tag = 'Shared-AEF' }
         @{ Naam = 'Kiosk';          Tag = 'Kiosk' }
-        @{ Naam = 'Wachtwoordloos'; Tag = 'Passwordless' }
+        @{ Naam = 'Passwordless'; Tag = 'Passwordless' }
     )
     'Schiava' = @(
-        @{ Naam = 'Persoonlijk';    Tag = 'Personal-SCH' }
-        @{ Naam = 'Gedeeld';        Tag = 'Shared-SCH' }
+        @{ Naam = 'Personal';    Tag = 'Personal-SCH' }
+        @{ Naam = 'Shared';        Tag = 'Shared-SCH' }
     )
     'Brouwer Horeca' = @(
-        @{ Naam = 'Persoonlijk';    Tag = 'Personal-HGB' }
-        @{ Naam = 'Gedeeld';        Tag = 'Shared-HGB' }
+        @{ Naam = 'Personal';    Tag = 'Personal-HGB' }
+        @{ Naam = 'Shared';        Tag = 'Shared-HGB' }
     )
     'Alleen Windows' = @(
-        @{ Naam = 'Windows';        Tag = 'Windows' }
+        @{ Naam = 'Windows Only';        Tag = 'Windows' }
     )
 }
 #endregion
