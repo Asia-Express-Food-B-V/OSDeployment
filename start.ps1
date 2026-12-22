@@ -23,11 +23,41 @@ if ($GroupTag -eq "Passwordless"){
 Start-Sleep -Seconds 3
 
 if ($GroupTag -eq "Windows"){
-    $OSDModuleResource.OSDCloud.Values.Language = "nl-nl"
-    $OSDModuleResource.StartOSDCloudGUI.updateFirmware = $true
-    $OSDModuleResource.StartOSDCloudGUI.ClearDiskConfirm  = $false
-    $OSDModuleResource.StartOSDCloudGUI.restartComputer  = $false
-    Start-OSDCloudGui -Brandname AsiaExpressFood -BrandColor '#ee7e05'
+    
+    #$OSDModuleResource.OSDCloud.Values.Language = "nl-nl"
+    #$OSDModuleResource.StartOSDCloudGUI.updateFirmware = $true
+    #$OSDModuleResource.StartOSDCloudGUI.ClearDiskConfirm  = $false
+    #$OSDModuleResource.StartOSDCloudGUI.restartComputer  = $false
+    #Variables to define the Windows OS / Edition etc to be applied during OSDCloud
+    #Set OSDCloud Vars
+    
+    $Global:MyOSDCloud = [ordered]@{
+    Restart = [bool]$False
+    RecoveryPartition = [bool]$true
+    OEMActivation = [bool]$True
+    WindowsUpdate = [bool]$false
+    WindowsUpdateDrivers = [bool]$true
+    WindowsDefenderUpdate = [bool]$true
+    SetTimeZone = [bool]$false
+    ClearDiskConfirm = [bool]$False
+    ShutdownSetupComplete = [bool]$true
+    SyncMSUpCatDriverUSB = [bool]$true
+    }
+    
+    $Product = (Get-MyComputerProduct)
+    $OSVersion = 'Windows 11' #Used to Determine Driver Pack
+    $OSReleaseID = '26H2' #Used to Determine Driver Pack
+    $OSName = 'Windows 11 26H2 x64'
+    $OSEdition = 'Pro'
+    $OSActivation = 'Retail'
+    $OSLanguage = 'nl-nl'
+    
+    #Launch OSDCloud
+    Write-Host "Starting OSDCloud" -ForegroundColor Green
+    write-host "Start-OSDCloud -OSName $OSName -OSEdition $OSEdition -OSActivation $OSActivation -OSLanguage $OSLanguage"
+    Start-OSDCloud -OSName $OSName -OSEdition $OSEdition -OSActivation $OSActivation -OSLanguage $OSLanguage
+    write-host "OSDCloud Process Complete, Running Custom Actions From Script Before Reboot" -ForegroundColor Green
+    # Start-OSDCloudGui -Brandname AsiaExpressFood -BrandColor '#ee7e05'
     Start-Sleep -Seconds 3
     Remove-Item -Path c:\OSDCloud\Scripts\SetupComplete\SetupComplete.* -Force
     Remove-Item -Path c:\Windows\Setup\Scripts\SetupComplete.* -Force
